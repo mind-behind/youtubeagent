@@ -1,0 +1,11 @@
+anthropic>=2.23
+pydantic>=2
+pyyaml
+requests
+feedparser
+edge-tts>=7
+pillow>=10.1
+google-api-python-client
+google-auth-oauthlib
+openai>=1.60        # client for Meta's Model API (Muse Image / Video)
+google-genai        # Gemini images and Veo

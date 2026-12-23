@@ -1,0 +1,138 @@
+# ---- Channel identity: the agent writes every video in this voice ----
+channel:
+  name: "Sabzi Mandi Gossip"
+  language: "Hindi"
+  language_code: "hi"
+  # Who the jokes are for, and the running format that makes the channel recognisable.
+  audience: "Hindi-speaking viewers in India and abroad, teens to adults, who like quick desi family-friendly comedy"
+  format: >
+    A 30-50 second vertical Short told as a cartoon conversation in everyday spoken Hindi (common
+    English words are fine, like people really talk): the characters talk to each other. Today's trend is retold as an absurd mini-story set in a
+    sabzi mandi / kitchen, starring a recurring cast of vegetables:
+    Aloo (potato) - over-confident, thinks he fits in every trend because he fits in every dish;
+    Tamatar (tomato, she) - over-dramatic, cries and turns red at everything;
+    Karela (bitter gourd) - grumpy uncle, nobody likes him, gives unwanted advice;
+    Mirchi (green chilli) - short-tempered, explodes into a rant;
+    Bhindi (okra, she) - stylish influencer, always taking selfies.
+    Use 2-3 characters per story. Every story has a setup, an escalation and a twist punchline,
+    and ends with the catchphrase "...और यही है आज का ट्रेंड!"
+  # Topics the agent must never joke about.
+  avoid: >
+    deaths, disasters, wars, crimes with victims, illness, tragedies, elections and
+    partisan politics, religion, caste, communal topics, and anything that mocks a real private person.
+
+# ---- Comedy: how the stories should feel ----
+comedy:
+  # Each character's catchphrase or running joke. The writer uses at most two per video.
+  running_gags:
+    Aloo: "insists he fits in everything, 'मैं तो हर चीज़ में फिट हूँ!'"
+    Tamatar: "turns red and over-reacts like a TV-serial heroine, 'हाय राम!'"
+    Karela: "starts every lecture with 'हमारे ज़माने में...' and nobody listens"
+    Mirchi: "explodes with steam, 'बस! अब मैं फटूँगा!'"
+    Bhindi: "turns every disaster into content, 'हाय गाइज़, लाइक और सब्सक्राइब!'"
+  # Anything else you want: write it here in plain words and the writer follows it.
+  notes: >
+    Family-friendly desi comedy in the spirit of TV sitcoms and WhatsApp memes. Short, punchy
+    lines. Big reactions. Never mean or insulting to real people.
+
+# ---- Where trends come from ----
+trends:
+  country: "IN"            # Google Trends geo code, also used for YouTube trending
+  max_candidates: 25
+
+# ---- Video output ----
+video:
+  width: 1080
+  height: 1920
+  fps: 30
+  voice: "hi-IN-MadhurNeural"  # fallback voice; each character's own voice is under voices: below
+  voice_rate: "+10%"
+  caption_font: "assets/fonts/NotoSansDevanagari-Bold.ttf"   # must support Devanagari
+  music_file: ""               # optional path to a royalty-free background track
+  music_volume: 0.12
+
+# ---- Cartoon characters (used to draw consistent scene images) ----
+characters:
+  style: >
+    bright, glossy 3D cartoon animation style, cute and expressive, soft studio lighting,
+    colourful Indian kitchen or sabzi mandi setting, vertical 9:16 frame, no text, no letters
+  cast:
+    Aloo: "a round brown potato with big round eyes, thick black eyebrows, a wide confident grin, a thin gold chain and tiny sunglasses pushed up on his head"
+    Tamatar: "a shiny round red tomato with a small green leafy crown, huge watery eyes and a dramatic open-mouthed expression"
+    Karela: "a long bumpy green bitter gourd uncle with a grey moustache, round reading glasses and a white kurta-style vest, arms crossed, grumpy face"
+    Mirchi: "a slim bright green chilli with a red tip, angry eyebrows, tiny fists and a bit of steam coming off his head"
+    Bhindi: "a slender green okra influencer with long eyelashes, a pink scarf and a phone held up for a selfie"
+
+# ---- Voices: every character speaks in their own voice ----
+# voice: hi-IN-MadhurNeural (male) or hi-IN-SwaraNeural (female). rate = speed, pitch = higher/lower.
+# gender tells the writer which Hindi verb forms to use. label is the name shown on the badge.
+# color is used for the badge ring and the subtitles. move is how the badge moves while talking:
+# bob | wobble | nod | shake | bounce
+voices:
+  Narrator: {voice: "hi-IN-MadhurNeural", rate: "+10%", pitch: "+0Hz", gender: male, color: "#FFFFFF"}
+  Aloo:    {voice: "hi-IN-MadhurNeural", rate: "+0%",  pitch: "-10Hz", gender: male,   label: "आलू",   color: "#FFC857", move: bob}
+  Tamatar: {voice: "hi-IN-SwaraNeural",  rate: "+12%", pitch: "+12Hz", gender: female, label: "टमाटर", color: "#FF6B6B", move: wobble}
+  Karela:  {voice: "hi-IN-MadhurNeural", rate: "-12%", pitch: "-22Hz", gender: male,   label: "करेला", color: "#A7D98B", move: nod}
+  Mirchi:  {voice: "hi-IN-MadhurNeural", rate: "+25%", pitch: "+18Hz", gender: male,   label: "मिर्ची", color: "#7CFF4F", move: shake}
+  Bhindi:  {voice: "hi-IN-SwaraNeural",  rate: "+8%",  pitch: "+28Hz", gender: female, label: "भिंडी", color: "#FF8FD8", move: bounce}
+
+# ---- Cartoon movement ----
+animation:
+  talking_badges: true   # the speaking character pops in as a round badge and moves while talking
+
+# ---- Scene images and animation ----
+visuals:
+  # Tried in order until one works: meta (Meta Muse Image), gemini (Gemini image), stock (Pexels photos), cards
+  providers: [meta, gemini, stock, cards]
+  meta_model: "muse-image-1.0"            # $0.01 per image
+  gemini_model: "gemini-2.5-flash-image"  # about $0.04 per image
+  image_size: "1024x1536"                 # portrait; cropped to 9:16
+
+# ---- Movie mode: every scene is a real acted cartoon clip (Meta Muse Video 2) ----
+# The characters move, act and speak their lines with moving mouths, using their reference
+# pictures and a sample of their own voice from voices: above. About $0.08 per second of video,
+# so a 30-second Short costs about $2.40 (plus a few cents for pictures and the script).
+# If a clip fails, that scene falls back to the normal still picture with talking badges.
+movie:
+  enabled: true
+  model: "muse-video-2.0"
+  price_per_second: 0.08    # from Meta's pricing page; used for the budget guard
+  max_cost_per_video: 3.00  # never spend more than this on clips for one video
+  scenes: "4 to 5"          # how many acted shots per video
+  min_seconds: 5            # length of each shot
+  max_seconds: 8
+  words_per_second: 2.3     # speaking pace used to size each shot
+  total_words: "55-80"      # all lines together (about 30 seconds)
+  voice_samples: true       # send each character's voice so they sound the same every video
+  subtitles: true           # coloured Hindi subtitles on top of the clips
+
+# ---- Optional AI video clip for the first scene (the hook) ----
+# Not needed while movie mode is on (every scene is already a video).
+video_hook:
+  enabled: false            # turn on once the basic channel works
+  provider: meta            # meta (Muse Video 2) | gemini (Veo)
+  meta_model: "muse-video-2.0"
+  gemini_model: "veo-3.1-fast-generate-preview"
+  seconds: 6
+  every_n_days: 2           # 2 = every other video day
+  price_per_second: 0.10    # set this from the provider's price page; used for the budget guard
+
+# ---- Monthly budget across Claude, images and video (USD) ----
+budget:
+  monthly_usd: 100         # about $2.70 x 31 daily videos in movie mode
+  # Above this share of the budget, images drop to free stock photos and the video hook is skipped.
+  stop_paid_visuals_at: 0.95
+
+# ---- Publishing ----
+publish:
+  enabled: true
+  privacy: "private"
+  category_id: "23"            # 23 = Comedy
+  made_for_kids: false
+  contains_synthetic_media: true   # YouTube's AI-disclosure flag; keep this true
+  videos_per_run: 1
+
+# ---- Claude ----
+claude:
+  model: "claude-opus-5-5"
+  effort: "high"

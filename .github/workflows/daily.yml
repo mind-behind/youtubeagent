@@ -1,0 +1,42 @@
+name: daily-video
+on:
+  schedule:
+    - cron: "0 14 * * *"     # every day 14:00 UTC; change to suit your audience
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: pip install -r requirements.txt
+      - name: Make today's video and publish it
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+        run: python run.py daily
+      - name: Keep today's video for 7 days (Actions tab > run > Artifacts)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: output/*/final.mp4
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Save the channel memory (stats + learnings) back to the repo
+        if: always()
+        run: |
+          git config user.name "trend-bot"
+          git config user.email "trend-bot@users.noreply.github.com"
+          for f in data/channel.db data/learnings.md assets/characters output/report-*.md; do if [ -e "$f" ]; then git add -f "$f"; fi; done
+          git commit -m "Daily run $(date -u +%F)" || echo "nothing to commit"
+          git push
